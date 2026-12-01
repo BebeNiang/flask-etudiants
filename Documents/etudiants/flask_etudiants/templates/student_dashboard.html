@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Mes Notes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h2>Bonjour {{ name }}</h2>
+      <a href="{{ url_for('logout') }}" class="btn btn-secondary">Déconnexion</a>
+    </div>
+
+    <h3>Mes notes</h3>
+    {% if notes %}
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in notes %}
+            <tr>
+              <td>{{ item.module }}</td>
+              <td>{{ item.note }}/20</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p><strong>Moyenne :</strong> {{ moyenne }}/20</p>
+    {% else %}
+      <p>Aucune note disponible pour le moment.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
